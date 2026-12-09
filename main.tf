@@ -3,6 +3,15 @@ resource "aws_cloudfront_vpc_origin" "cloudfront_vpc_origins" {
 
   tags = each.value.tags
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "vpc_origin_endpoint_config" {
     for_each = each.value.vpc_origin_endpoint_config != null ? each.value.vpc_origin_endpoint_config : []
     content {
